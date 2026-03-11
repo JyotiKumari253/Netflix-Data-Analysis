@@ -65,3 +65,25 @@ plt.title("Top Genres on Netflix")
 plt.xlabel("Genre")
 plt.ylabel("Count")
 plt.show()
+
+# Graph 1: Movies vs TV Shows
+sns.countplot(x='type', data=df)
+plt.title("Movies vs TV Shows on Netflix")
+plt.show()
+
+# Graph 2: Top 10 Countries with Most Content
+top_countries = df['country'].value_counts().head(10)
+top_countries.plot(kind='bar')
+plt.title("Top 10 Countries with Most Netflix Content")
+plt.xlabel("Country")
+plt.ylabel("Number of Shows")
+plt.show()
+
+# Graph 3: Content Added Over the Years
+df['date_added'] = pd.to_datetime(df['date_added'], errors='coerce')
+df['year_added'] = df['date_added'].dt.year
+
+sns.countplot(x='year_added', data=df)
+plt.xticks(rotation=90)
+plt.title("Content Added Over the Years")
+plt.show()
